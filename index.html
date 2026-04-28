@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kodam 🌻</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(#fff9e6, #ffe9c9);
+    overflow: hidden;
+    color: #5a4a2f;
+}
+
+/* Arrow */
+.next-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+.next-btn:hover {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+/* Screens */
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+.active {
+    display: flex;
+}
+
+/* 🌻 Flower */
+.flower {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    animation: bloom 2s ease forwards;
+}
+
+.petal {
+    width: 40px;
+    height: 80px;
+    background: gold;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    transform-origin: center bottom;
+}
+
+.center {
+    width: 50px;
+    height: 50px;
+    background: #6b4f1d;
+    border-radius: 50%;
+    position: absolute;
+    top: 35px;
+    left: 35px;
+}
+
+@keyframes bloom {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* 🎂 Candle */
+.candle {
+    width: 10px;
+    height: 60px;
+    background: #fff;
+    margin-top: 20px;
+    position: relative;
+    border-radius: 3px;
+}
+
+.flame {
+    width: 14px;
+    height: 22px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -22px;
+    left: -2px;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.hidden {
+    display: none;
+}
+
+/* 📜 Letter */
+.letter {
+    width: 260px;
+    height: 150px;
+    background: #fffdf7;
+    border: 2px solid #e6d3a3;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.5s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.opened {
+    width: 380px;
+    height: 320px;
+    padding: 20px;
+    font-family: 'Brush Script MT', cursive;
+    line-height: 1.6;
+    background: #fffefc;
+}
+
+/* Buttons */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: #ffd966;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ffcc33;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="next-btn" onclick="next()">➜</div>
+
+<!-- 🌻 Screen 1 -->
+<div class="screen active" id="s1">
+    <div class="flower">
+        <div class="petal" style="transform: rotate(0deg);"></div>
+        <div class="petal" style="transform: rotate(60deg);"></div>
+        <div class="petal" style="transform: rotate(120deg);"></div>
+        <div class="petal" style="transform: rotate(180deg);"></div>
+        <div class="petal" style="transform: rotate(240deg);"></div>
+        <div class="petal" style="transform: rotate(300deg);"></div>
+        <div class="center"></div>
+    </div>
+</div>
+
+<!-- 💛 Screen 2 -->
+<div class="screen" id="s2">
+    <h1>Sweet 16, Kodam 🌻</h1>
+    <p>You’re literally sunshine in human form.</p>
+</div>
+
+<!-- 🎂 Screen 3 -->
+<div class="screen" id="s3">
+    <h2>Make a wish 🎂</h2>
+    <div class="candle">
+        <div class="flame" id="flame"></div>
+    </div>
+    <button onclick="blow(this)">Blow the candle</button>
+</div>
+
+<!-- 💌 Screen 4 -->
+<div class="screen" id="s4">
+    <div class="letter" onclick="openLetter()" id="letter">
+        Open 💌
+    </div>
+</div>
+
+<script>
+let current = 1;
+
+function next() {
+    if(current < 4){
+        document.getElementById("s"+current).classList.remove("active");
+        current++;
+        document.getElementById("s"+current).classList.add("active");
+    }
+}
+
+function blow(btn) {
+    document.getElementById("flame").classList.add("hidden");
+    btn.innerText = "Next ➜";
+    btn.onclick = next;
+}
+
+function openLetter() {
+    let letter = document.getElementById("letter");
+    letter.classList.add("opened");
+    letter.innerHTML = `
+    Kodam 💛<br><br>
+    You’re like a sunflower—always turning everything brighter 🌻<br><br>
+    Even on the most random, messy days,<br>
+    you somehow make things feel soft and okay.<br><br>
+    (still annoying tho… but we accept it 😌)<br><br>
+    I’m really glad I met you.<br><br>
+    <b>HAPPY 16TH BIRTHDAY KODAM 🎂💖</b>
+    `;
+}
+</script>
+
+</body>
+</html>
